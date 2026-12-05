@@ -331,15 +331,16 @@ main:focus{outline:none}
     <div class="video-wrap">
       <div class="video-copy rv">
         <span class="eyebrow">רואים במו העיניים</span>
-        <h2>רוצה לראות איך מזמינים תור — <span>וכמה זה פשוט?</span></h2>
-        <p>35 שניות, עם הסבר קולי, שמראות בדיוק מה הלקוח שלך עובר: מסריקת הקוד ועד תור מאושר. בלי אותיות קטנות — פשוט תראה.</p>
-        <div class="vsub">צולם ממערכת אמיתית שרצה בעסק</div>
+        <h2>דקה אחת — <span>וכל מה שהאפליקציה עושה בשבילך</span></h2>
+        <p>סרטון קצר עם הסבר קולי: אפליקציה שלמה עם המותג שלך, נתונים עסקיים שאולי אפילו לא ידעת, ותזכורות בוואטסאפ שבהן הלקוח מאשר הגעה. בלי אותיות קטנות — פשוט תראה.</p>
+        <div class="vsub">מבוסס על מערכת אמיתית שרצה בעסק</div>
       </div>
       <div class="phone rv">
-        <button class="phone-screen" id="vidBtn" data-yt="fVkspRxG8Vo" aria-label="נגן את סרטון ההסבר">
+        <button class="phone-screen" id="vidBtn" data-yt="fHWPNlBUx6s" aria-label="נגן את סרטון התדמית של go4tor">
           <span class="phone-fallback">לחצו לצפייה</span>
+          <img class="thumb" src="assets/video-cover.jpg" alt="" width="540" height="960" loading="lazy">
           <span class="play"></span>
-          <span class="dur">0:35 · הסבר קולי</span>
+          <span class="dur">0:58 · הסבר קולי</span>
         </button>
       </div>
     </div>
@@ -484,7 +485,7 @@ main:focus{outline:none}
   screen.addEventListener("click",function(){
     var id=screen.getAttribute("data-yt");
     if(!id||id==="PLACEHOLDER"){return;}
-    screen.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="איך מזמינים תור ב-go4tor"></iframe>';
+    screen.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="go4tor — ניהול תורים חכם לעסקים"></iframe>';
     screen.style.cursor="default";
   });
 })();
