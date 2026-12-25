@@ -51,11 +51,34 @@
   // /<shop> and /<shop>/admin reach the booking app with no GitHub work.
   // A shop that has its own folder is served by that folder and never gets
   // here; those pages are slightly faster, their frame being in the markup.
+  function mount(src){
+    var f = document.createElement("iframe");
+    f.id = "app";
+    f.src = src;
+    f.setAttribute("allow", "clipboard-write; geolocation");
+    f.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    document.body.appendChild(f);
+    var boot = document.getElementById("boot");
+    function done(){ boot.classList.add("gone"); }
+    f.addEventListener("load", function(){ setTimeout(done, 60); });
+    setTimeout(done, 6000);
+  }
+
   var EXEC = "https://script.google.com/macros/s/AKfycbz5eJa0XR2NqRLcNjg7_Zeo87HlZKu84SwlWzFYO8haobh4AJ2B2Oa1ZJjkvUQAYJyM/exec";
 
   var parts = location.pathname.split("/").filter(Boolean);
   var slug  = (parts[0] || "").toLowerCase();
   var page  = (parts[1] || "").toLowerCase();
+
+  // /c/<shop>/<id>/<sig> — the short confirmation link. It comes first:
+  // it has four segments, so the shop test below would reject it.
+  if(slug === "c" && parts.length === 4){
+    mount(EXEC + "?page=confirm&tenant=" + encodeURIComponent(parts[1])
+              + "&a=" + encodeURIComponent(parts[2])
+              + "&s=" + encodeURIComponent(parts[3]));
+    document.title = "אישור הגעה — go4tor";
+    return;
+  }
 
   var looksLikeShop = /^[a-z0-9][a-z0-9-]{1,30}$/.test(slug) && parts.length <= 2;
   var pageOk = (page === "" || page === "admin");
@@ -70,18 +93,7 @@
       ? "?page=admin&tenant=" + encodeURIComponent(slug)
       : "?tenant=" + encodeURIComponent(slug));
 
-  var f = document.createElement("iframe");
-  f.id = "app";
-  f.src = url;
-  f.setAttribute("allow", "clipboard-write; geolocation");
-  f.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-  document.body.appendChild(f);
-
-  var boot = document.getElementById("boot");
-  function done(){ boot.classList.add("gone"); }
-  f.addEventListener("load", function(){ setTimeout(done, 60); });
-  setTimeout(done, 6000);
-
+  mount(url);
   document.title = "קביעת תור — go4tor";
 })();
 </script>
